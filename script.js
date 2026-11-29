@@ -17,46 +17,46 @@
   }));
 
   const revealItems = [...document.querySelectorAll('.reveal')];
+  const sectionHeadings = [...document.querySelectorAll('main .section-heading.compact-heading')];
   if (!reduceMotion.matches && 'IntersectionObserver' in window) {
+    if (sectionHeadings.length) document.documentElement.classList.add('motion-ready');
     const revealObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('visible');
+        entry.target.classList.add('visible', 'motion-seen');
         revealObserver.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -6% 0px', threshold: 0.08 });
-    revealItems.forEach(item => revealObserver.observe(item));
+    [...revealItems, ...sectionHeadings].forEach(item => revealObserver.observe(item));
   } else {
     revealItems.forEach(item => item.classList.add('visible'));
   }
 
-  if (!reduceMotion.matches && finePointer.matches) {
-    document.querySelectorAll('.interactive-glass').forEach(card => {
-      let pointerFrame = 0;
-      let pointerX = 0.5;
-      let pointerY = 0.18;
-
-      const renderPointer = () => {
-        card.style.setProperty('--mx', `${(pointerX * 100).toFixed(1)}%`);
-        card.style.setProperty('--my', `${(pointerY * 100).toFixed(1)}%`);
-        card.style.setProperty('--ry', `${((pointerX - 0.5) * 5).toFixed(2)}deg`);
-        card.style.setProperty('--rx', `${((0.5 - pointerY) * 4).toFixed(2)}deg`);
-        pointerFrame = 0;
-      };
-
-      card.addEventListener('pointermove', event => {
-        const rect = card.getBoundingClientRect();
-        pointerX = (event.clientX - rect.left) / rect.width;
-        pointerY = (event.clientY - rect.top) / rect.height;
-        if (!pointerFrame) pointerFrame = requestAnimationFrame(renderPointer);
-      }, { passive: true });
-
-      card.addEventListener('pointerleave', () => {
-        pointerX = 0.5;
-        pointerY = 0.18;
-        if (!pointerFrame) pointerFrame = requestAnimationFrame(renderPointer);
-      }, { passive: true });
-    });
+  const optic = document.querySelector('.hero-optic');
+  if (optic && !reduceMotion.matches && finePointer.matches) {
+    let pointerFrame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    const tilt = value => (Math.max(-0.5, Math.min(0.5, value)) * 16).toFixed(2) + 'deg';
+    const updateOptic = () => {
+      optic.style.setProperty('--optic-rx', tilt(-pointerY));
+      optic.style.setProperty('--optic-ry', tilt(pointerX));
+      pointerFrame = 0;
+    };
+    const queueOptic = () => {
+      if (!pointerFrame) pointerFrame = requestAnimationFrame(updateOptic);
+    };
+    optic.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch' || reduceMotion.matches) return;
+      const rect = optic.getBoundingClientRect();
+      pointerX = (event.clientX - rect.left) / rect.width - 0.5;
+      pointerY = (event.clientY - rect.top) / rect.height - 0.5;
+      queueOptic();
+    }, { passive: true });
+    optic.addEventListener('pointerleave', () => {
+      pointerX = pointerY = 0;
+      queueOptic();
+    }, { passive: true });
   }
 
   let scrollFrame = 0;
@@ -98,7 +98,7 @@
     hint.as = 'document';
     document.head.appendChild(hint);
   };
-  const internalPages = [...document.querySelectorAll('a[href^="/projects/"]')];
+  const internalPages = [...document.querySelectorAll('.project-grid a.project-card')];
   internalPages.forEach(link => link.addEventListener('pointerenter', () => prefetch(link.href), { passive: true, once: true }));
   window.addEventListener('load', () => {
     const warmPages = () => internalPages.forEach(link => prefetch(link.href));

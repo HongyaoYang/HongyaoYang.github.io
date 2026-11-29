@@ -1,9 +1,73 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RNA m6A Prediction — Hongyao Yang</title><meta name="description" content="Deep-learning and probabilistic modelling for RNA m6A prediction."><link rel="stylesheet" href="/subpage.css"></head>
-<body><header class="site-header"><a class="brand" href="/" aria-label="Hongyao Yang academic and research website home"><span class="brand-mark" aria-hidden="true"></span><span class="brand-copy"><strong>Hongyao Yang</strong><small>Academic &amp; Research</small></span></a><nav><a href="/#research" aria-current="page">Research</a><a href="/#experience">Experience</a><a href="/#profile">Profile</a><a href="/#skills">Toolkit</a><a href="/#contact">Contact</a></nav></header>
-<main><header class="subpage-header shell"><a class="back-link" href="/#research">← Selected research</a><p class="eyebrow"><span></span> Computational Genomics · Statistical Machine Learning</p><h1>RNA m6A Prediction</h1><p class="lede">Deep-learning prediction of RNA m6A sites, with model reproduction and probabilistic modelling of read-count uncertainty.</p><div class="tag-row"><span>Deep Learning</span><span>Beta-Binomial</span><span>ConvNeXt</span><span>Transformer</span><span>HPC</span></div></header>
-<div class="report shell"><aside><a href="#summary">Summary</a><a href="#model">Model map</a><a href="#evidence">Evidence</a><a href="#links">Links</a></aside><article class="report-content">
-<section class="report-section" id="summary"><p class="section-index">01 / Project summary</p><div class="project-summary-grid"><article><span>Research problem</span><p>Predict RNA m6A modification sites from sequence and sequencing data while accounting for read-count variation.</p></article><article><span>Method</span><p>Reproduce iM6A and m6A-IIN, then explore ConvNeXt/Transformer encoders and a Beta-Binomial objective.</p></article><article><span>My contribution</span><p>Preprocessing, input validation, model reproduction, training and evaluation, HPC execution and visualisation.</p></article></div></section>
-<section class="report-section" id="model"><p class="section-index">02 / Model map</p><h2>Sequence, assays and count uncertainty</h2><figure class="model-figure"><div class="model-flow model-flow-branched" role="img" aria-label="Conceptual m6A prediction workflow"><div class="flow-node flow-input"><span class="node-kicker">Inputs</span><strong>RNA sequence + counts</strong><small>eTAM-seq · GLORI · MeRIP-seq</small></div><span class="flow-arrow">→</span><div class="flow-stack"><div class="flow-node"><span class="node-kicker">Local branch</span><strong>ConvNeXt encoder</strong><small>motifs and neighbourhood patterns</small></div><div class="flow-node"><span class="node-kicker">Context branch</span><strong>Transformer encoder</strong><small>longer-range context</small></div></div><span class="flow-arrow">→</span><div class="flow-node flow-core"><span class="node-kicker">Statistical head</span><strong>Beta-Binomial objective</strong><small>coverage-aware count variation</small></div><span class="flow-arrow">→</span><div class="flow-node flow-output"><span class="node-kicker">Output</span><strong>Site prediction</strong><small>comparison and calibration</small></div></div><figcaption><b>Conceptual design space.</b> The components are research directions for comparison, not a claimed final architecture or result.</figcaption></figure></section>
-<section class="report-section" id="evidence"><p class="section-index">03 / Evidence</p><h2>Current scope</h2><p>The work covers model reproduction and method development. No unverified performance values or publication claims are shown.</p></section>
-<section class="report-section" id="links"><p class="section-index">04 / Links</p><div class="source-row"><a href="https://github.com/HongyaoYang/m6APrediction" target="_blank" rel="noreferrer">m6APrediction ↗</a><a href="https://github.com/HongyaoYang/iM6A" target="_blank" rel="noreferrer">iM6A reproduction ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9114009/" target="_blank" rel="noreferrer">iM6A paper ↗</a><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12238643/" target="_blank" rel="noreferrer">m6A-IIN paper ↗</a><a href="https://www.nature.com/articles/s41587-022-01587-6" target="_blank" rel="noreferrer">eTAM-seq ↗</a><a href="https://www.nature.com/articles/s41596-023-00937-1" target="_blank" rel="noreferrer">GLORI ↗</a></div></section>
-</article></div></main><script src="/script.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deep Learning &amp; Statistical Modelling for RNA m6A — Hongyao Yang</title>
+  <meta name="description" content="Sequence-based prediction of RNA m6A sites and modification proportions across sequencing technologies.">
+  <link rel="stylesheet" href="../subpage.css">
+  <link rel="stylesheet" href="../portfolio-theme.css">
+  <link rel="stylesheet" href="../project-case.css">
+</head>
+<body class="case-page" data-project="rna">
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Hongyao Yang home"><img class="brand-avatar" src="../assets/brand-avatar.png" alt="" width="32" height="32"><span class="brand-copy"><strong>Hongyao Yang</strong><small>Academic Portfolio</small></span></a>
+    <button class="menu-button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><span></span><span></span></button>
+    <nav id="site-nav" aria-label="Primary navigation"><a href="../index.html#profile">Profile</a><a href="../index.html#research">Research</a><a href="../index.html#skills">Toolkit</a><a href="../index.html#contact">Contact</a></nav>
+  </header>
+  <main class="case shell">
+    <a class="case-back" href="../index.html#selected-projects">Back to projects</a>
+    <header class="case-header">
+      <div>
+        <p class="case-kicker">Sequence Modelling · Statistical Learning</p>
+        <h1>Deep Learning &amp; Statistical Modelling for RNA m6A</h1>
+        <p class="case-lede">Sequence-based prediction of RNA m6A sites and modification proportions across sequencing technologies.</p>
+        <a class="case-repo" href="https://github.com/HongyaoYang/im6A">View on GitHub</a>
+      </div>
+      <div class="case-meta"><p>Research Assistant · 2025 – Oct 2026</p></div>
+    </header>
+    <div class="case-body">
+      <nav class="case-contents" aria-label="On this page">
+        <a href="#overview">Overview</a><a href="#workflow">Workflow</a><a href="#evaluation">Evaluation</a><a href="#limitations">Limitations</a><a href="#resources">Resources</a>
+      </nav>
+      <section aria-labelledby="overview">
+        <h2 id="overview">Overview</h2>
+        <div class="case-overview">
+          <div><h3>Research question</h3><p>How well do sequence-based models for m6A transfer across measurement technologies, and how should variation in read coverage be handled?</p></div>
+          <div><h3>Approach</h3><p>The iM6A workflow uses a dilated residual CNN for site classification and modification-proportion regression. The linked regression implementation uses a count-weighted binomial objective. I explored beta-binomial modelling separately to account for extra read-count variation.</p></div>
+          <div><h3>My contribution</h3><p>I prepared and checked sequence and count labels, ran cross-technology tests on HPC, and visualised how classification and regression performance changed across assays.</p></div>
+        </div>
+      </section>
+      <section aria-labelledby="workflow">
+        <h2 id="workflow">Data &amp; workflow</h2>
+        <ol class="case-steps">
+          <li><h3>Prepare sequence and label pairs</h3><p>Match FASTA sequence records with site labels or sequencing counts. One-hot encode each 15,000-nucleotide context and use the centre position as the prediction target.</p></li>
+          <li><h3>Learn sequence features</h3><p>A dilated residual CNN extracts features at several context scales. The classification head estimates whether the central site is modified. The regression head estimates the modification proportion.</p></li>
+          <li><h3>Account for read coverage</h3><p>The linked regression code uses a count-weighted binomial loss, so the observed proportion is interpreted with its read depth. The separate beta-binomial exploration asks whether additional variation beyond the binomial model should be modelled explicitly.</p></li>
+        </ol>
+      </section>
+      <section aria-labelledby="evaluation">
+        <h2 id="evaluation">Evaluation</h2>
+        <dl class="case-metrics"><div><dt>Technologies in classification tests</dt><dd>10</dd></div><div><dt>Ranking discrimination</dt><dd>AUROC</dd></div><div><dt>Precision–recall performance</dt><dd>AUPRC</dd></div></dl>
+        <figure class="case-figure">
+          <img src="../assets/rna-cross-test.png" width="3446" height="1623" alt="AUROC and AUPRC heatmaps comparing training and test technologies for RNA m6A classification" loading="lazy" decoding="async">
+          <figcaption>Same-technology results are on the diagonal. Off-diagonal cells show performance when the training and test technologies differ. <a href="https://github.com/HongyaoYang/im6A/blob/main/figures/cross_test_performance.png">Original figure</a></figcaption>
+        </figure>
+        <div class="case-insights">
+          <div><h3>Classification</h3><p>The recorded HPC experiment evaluated pretrained classifiers on test sets from ten sequencing technologies. The GLORI-trained model had higher mean off-diagonal AUROC than the DART-seq-trained model in this experiment.</p></div>
+          <div><h3>Proportion regression</h3><p>Compare predictions with the observed modified-read fraction <var>y</var>/<var>m</var>. Spearman correlation captures ranking and MSE measures the size of prediction errors. Low MSE can coexist with weak ranking when observed proportions are concentrated near zero.</p></div>
+        </div>
+      </section>
+      <section aria-labelledby="limitations">
+        <h2 id="limitations">Limitations &amp; reproducibility</h2>
+        <p class="case-finding">Cross-technology scores depend on how labels were constructed, the coverage distribution, and the prevalence of positives. Off-diagonal scores show transfer across the available test sets. Establishing independent generalisation also requires checking overlap across datasets. The repository provides PyTorch and Slurm examples, while reruns require the original inputs and trained checkpoints.</p>
+      </section>
+      <section aria-labelledby="resources">
+        <h2 id="resources">Resources</h2>
+        <div class="case-sources"><a href="https://github.com/HongyaoYang/im6A">Project repository</a><a href="https://github.com/HongyaoYang/im6A/blob/main/figures/cross_test_summary.png">Classification summary</a><a href="https://github.com/HongyaoYang/im6A/blob/main/figures/regression_cross_performance.png">Regression heatmaps</a><a href="https://doi.org/10.1038/s41467-022-30209-7">Original iM6A paper</a></div>
+      </section>
+    </div>
+  </main>
+  <script src="../script.js" defer></script>
+</body>
+</html>
