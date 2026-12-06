@@ -82,8 +82,14 @@ body[data-project="diabetes"], body[data-project="alzheimers"], .project-alzheim
   letter-spacing: -.065em;
   margin: 0 0 18px;
 }
-.hero-field { margin: 0 0 12px; font-size: clamp(1.25rem, 2.3vw, 1.75rem); font-weight: 620; letter-spacing: -.035em; }
-.portfolio-hero .hero-summary { max-width: 43ch; color: var(--muted); font-size: 1.0625rem; }
+.portfolio-hero .hero-summary {
+  max-width: 46ch;
+  color: var(--muted);
+  font-size: clamp(1.125rem, 2vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: -.015em;
+}
 .hero-actions { margin-top: 24px; }
 .hero-actions .primary { background: var(--ink); }
 .hero-actions .secondary { background: var(--surface); border: 1px solid var(--line); }
@@ -345,7 +351,6 @@ body:has(.report) :is(.kicker, .eyebrow, .section-index, .back-link, .text-link)
   .hero-copy.visible > * { animation: hero-copy-arrive .65s cubic-bezier(.2,.75,.25,1) both; }
   .hero-copy.visible > :nth-child(2) { animation-delay: .07s; }
   .hero-copy.visible > :nth-child(3) { animation-delay: .14s; }
-  .hero-copy.visible > :nth-child(4) { animation-delay: .21s; }
   .motion-ready .section-heading.compact-heading:not(.motion-seen)::after { transform: scaleX(.3); }
   .motion-ready .section-heading.compact-heading::after { transition: transform .65s cubic-bezier(.22,1,.36,1); }
   .project-art img { transition: scale .4s cubic-bezier(.22,1,.36,1); }
